@@ -138,6 +138,33 @@ const ROW_VALIDATORS: Partial<Record<(typeof EXPORTABLE_TABLES)[number], (r: Row
           completed: r.completed === true,
         }
       : null,
+  surfSessions: (r) => {
+    if (!isNum(r.startedAt) || !Array.isArray(r.samples)) return null;
+    const samples = (r.samples as unknown[])
+      .filter((x): x is Row => !!x && typeof x === 'object' && isNum((x as Row).t) && isNum((x as Row).level))
+      .slice(0, 60)
+      .map((x) => ({ t: clamp(x.t, 0, 7200, 0), level: Math.round(clamp(x.level, 1, 5, 3)) }));
+    if (samples.length === 0) return null;
+    const levels = samples.map((x) => x.level);
+    return {
+      ...(isNum(r.id) ? { id: r.id } : {}),
+      startedAt: r.startedAt,
+      endedAt: isNum(r.endedAt) ? r.endedAt : r.startedAt,
+      durationSeconds: clamp(r.durationSeconds, 0, 7200, 0),
+      samples,
+      startLevel: levels[0],
+      endLevel: levels[levels.length - 1],
+      peakLevel: Math.max(...levels),
+      completed: r.completed === true,
+    };
+  },
+  plans: (r) => {
+    const ifText = sanitizeText(r.ifText, 120);
+    const thenText = sanitizeText(r.thenText, 160);
+    return isNum(r.createdAt) && ifText && thenText
+      ? { ...(isNum(r.id) ? { id: r.id } : {}), createdAt: r.createdAt, ifText, thenText, enabled: r.enabled !== false }
+      : null;
+  },
   checkins: (r) =>
     typeof r.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.day) && !Number.isNaN(Date.parse(r.day))
       ? { day: r.day, createdAt: isNum(r.createdAt) ? r.createdAt : Date.now() }

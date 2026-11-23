@@ -108,3 +108,33 @@ export interface CheckIn {
   day: string;
   createdAt: number;
 }
+
+export interface Plan {
+  id?: number;
+  createdAt: number;
+  /** The situation, e.g. "I feel stressed after work". */
+  ifText: string;
+  /** The action, e.g. "take ten slow breaths". */
+  thenText: string;
+  enabled: boolean;
+}
+
+export interface SurfSample {
+  /** Seconds since the session started. */
+  t: number;
+  /** Urge strength, 1 (very weak) to 5 (very strong). */
+  level: number;
+}
+
+export interface SurfSession {
+  id?: number;
+  startedAt: number;
+  endedAt: number;
+  durationSeconds: number;
+  samples: SurfSample[];
+  startLevel: number;
+  endLevel: number;
+  peakLevel: number;
+  /** True when the full ten minutes were completed. */
+  completed: boolean;
+}

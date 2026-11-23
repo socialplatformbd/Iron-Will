@@ -34,6 +34,8 @@ const LABELS: Record<string, string> = {
   goals: 'Goals',
   letters: 'Letters to myself',
   checkins: 'Daily check-ins',
+  plans: 'If-Then plans',
+  surfSessions: 'Urge surfing sessions',
 };
 
 type Pending = { kind: 'import'; data: ValidatedBackup; filename: string } | { kind: 'restore'; id: number; label: string } | { kind: 'clear' } | null;

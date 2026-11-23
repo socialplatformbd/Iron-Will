@@ -8,18 +8,13 @@ import { useApp } from '@/context/AppContext';
 import { dayKey } from '@/services/checkinService';
 import { MS_DAY } from '@/data/constants';
 import { tr } from '@/i18n';
+import { PERIODS } from '@/utils/periods';
+import { UrgeEvidenceCard } from '@/components/UrgeEvidenceCard';
 import { formatMoney } from '@/utils/format';
 
 type Row = GenericRow & { createdAt?: number; startedAt?: number; intensity?: number; trigger?: string; mood?: string; durationSeconds?: number; completed?: boolean };
 
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const PERIODS = [
-  { name: 'Morning', hint: '5am – 12pm', test: (h: number) => h >= 5 && h < 12 },
-  { name: 'Afternoon', hint: '12pm – 5pm', test: (h: number) => h >= 12 && h < 17 },
-  { name: 'Evening', hint: '5pm – 9pm', test: (h: number) => h >= 17 && h < 21 },
-  { name: 'Night', hint: '9pm – 5am', test: (h: number) => h >= 21 || h < 5 },
-];
-
 function startOfDay(ts: number): number {
   const d = new Date(ts);
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
@@ -140,6 +135,8 @@ export default function HistoryPage() {
     <div className="space-y-5">
       <PageHeader title={tr("History & Insights")} subtitle={tr("A private summary calculated from records stored on this device.")} />
       {failed && <Card className="text-sm text-danger">{tr("Could not read your records from this device. Please reload the app.")}</Card>}
+
+      <UrgeEvidenceCard />
 
       <div className="grid grid-cols-2 gap-3">
         <Card>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, Bot, ChevronRight, Mail, Play, Siren, Target } from 'lucide-react';
+import { BarChart3, Bot, ChevronRight, ListChecks, Mail, Play, Siren, Target, Waves } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
@@ -13,6 +13,7 @@ import { TreePreviewCard } from '@/components/TreePreviewCard';
 import { MoneySavedCard } from '@/components/MoneySavedCard';
 import { RecentAchievements } from '@/components/RecentAchievements';
 import { CheckInCard } from '@/components/CheckInCard';
+import { RiskTimeCard } from '@/components/RiskTimeCard';
 import { InstallBanner } from '@/components/InstallBanner';
 import { StartTimerModal } from '@/components/StartTimerModal';
 import { ProfileModal } from '@/components/ProfileModal';
@@ -89,7 +90,7 @@ export default function HomePage() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Link to="/coach" className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-line bg-surface p-3 text-center transition active:scale-[0.98] hover:border-accent/40">
           <Bot className="h-6 w-6 text-accent" />
           <div className="text-sm font-bold leading-tight">{tr("Coach")}</div>
@@ -105,7 +106,19 @@ export default function HomePage() {
           <div className="text-sm font-bold leading-tight">{tr("Letters")}</div>
           <div className="text-[11px] leading-tight text-muted">{tr("To future me")}</div>
         </Link>
+        <Link to="/plans" className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-line bg-surface p-3 text-center transition active:scale-[0.98] hover:border-accent/40">
+          <ListChecks className="h-6 w-6 text-accent" />
+          <div className="text-sm font-bold leading-tight">{tr("Plans")}</div>
+          <div className="text-[11px] leading-tight text-muted">{tr("If-Then")}</div>
+        </Link>
+        <Link to="/surf" className="col-span-2 flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-line bg-surface p-3 text-center transition active:scale-[0.98] hover:border-accent/40 sm:col-span-1">
+          <Waves className="h-6 w-6 text-accent" />
+          <div className="text-sm font-bold leading-tight">{tr("Urge Surfing")}</div>
+          <div className="text-[11px] leading-tight text-muted">{tr("Ride the wave")}</div>
+        </Link>
       </div>
+
+      <RiskTimeCard />
 
       <CheckInCard />
 

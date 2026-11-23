@@ -4,6 +4,8 @@ import type {
   Attempt,
   BackupSnapshot,
   CheckIn,
+  Plan,
+  SurfSession,
   CustomMilestone,
   FavoriteQuote,
   KvRecord,
@@ -44,6 +46,10 @@ export class IronWillDB extends Dexie {
   letters!: Table<Letter, number>;
   // Added in v3
   checkins!: Table<CheckIn, string>;
+  // Added in v4
+  plans!: Table<Plan, number>;
+  // Added in v5
+  surfSessions!: Table<SurfSession, number>;
 
   constructor() {
     super('iron-will-db');
@@ -71,6 +77,14 @@ export class IronWillDB extends Dexie {
     this.version(3).stores({
       checkins: 'day',
     });
+    // v4: If-Then plans.
+    this.version(4).stores({
+      plans: '++id, createdAt',
+    });
+    // v5: urge surfing sessions.
+    this.version(5).stores({
+      surfSessions: '++id, startedAt',
+    });
   }
 }
 
@@ -93,6 +107,8 @@ export const EXPORTABLE_TABLES = [
   'recovery',
   'letters',
   'checkins',
+  'plans',
+  'surfSessions',
 ] as const;
 
 export type ExportableTable = (typeof EXPORTABLE_TABLES)[number];

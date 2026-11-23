@@ -5,6 +5,10 @@ import { Button } from '@/components/ui/Button';
 import { BackLink } from '@/components/ui/BackLink';
 import { useToast } from '@/components/ui/Toast';
 import { useApp } from '@/context/AppContext';
+import { listPlans, planSentence } from '@/services/planService';
+import { UrgeEvidenceCard } from '@/components/UrgeEvidenceCard';
+import { Link } from 'react-router-dom';
+import type { Plan } from '@/types';
 import { db } from '@/database/db';
 import { sanitizeMultiline } from '@/utils/sanitize';
 
@@ -37,6 +41,7 @@ export default function EmergencyPage() {
   const [elapsed, setElapsed] = useState(0);
   const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
+  const [plans, setPlans] = useState<Plan[]>([]);
   const deadlineRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -65,6 +70,18 @@ export default function EmergencyPage() {
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [running]);
+
+  useEffect(() => {
+    let cancelled = false;
+    listPlans()
+      .then((p) => {
+        if (!cancelled) setPlans(p.filter((x) => x.enabled));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const complete = elapsed >= TOTAL_SECONDS;
   const inCycle = elapsed % CYCLE_SECONDS;
@@ -168,6 +185,25 @@ export default function EmergencyPage() {
           </ul>
         </Card>
       )}
+
+      <UrgeEvidenceCard compact />
+
+      <Card glow={plans.length > 0}>
+        <h3 className="font-semibold">{tr('Your plans')}</h3>
+        {plans.length > 0 ? (
+          <ul className="mt-3 space-y-2">
+            {plans.map((p) => (
+              <li key={p.id} className="rounded-2xl bg-surface2/60 px-4 py-3 text-[15px] font-medium leading-snug">
+                {planSentence(p)}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Link to="/plans" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent">
+            {tr('Make an If-Then plan')}
+          </Link>
+        )}
+      </Card>
 
       <Card>
         <h3 className="font-semibold">{tr("A reminder for this moment")}</h3>

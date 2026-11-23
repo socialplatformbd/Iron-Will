@@ -137,6 +137,13 @@ input[type="time"] {
   min-height: 44px;
 }
 
+@keyframes wave-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-200px); }
+}
+.wave-slow { animation: wave-slide 9s linear infinite; }
+.wave-fast { animation: wave-slide 5s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

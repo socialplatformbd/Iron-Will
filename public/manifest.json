@@ -71,6 +71,19 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Urge Surfing",
+      "short_name": "Surf",
+      "description": "Ride out an urge in ten minutes",
+      "url": "./#/surf",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

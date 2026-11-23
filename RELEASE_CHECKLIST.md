@@ -30,3 +30,11 @@
 - [ ] Switch to another app and return after the auto-lock delay; confirm it locks. Return sooner; confirm it does not.
 - [ ] Change the PIN, then remove it; confirm the keypad no longer appears.
 - [ ] Test "Forgot PIN?" only on test data: it must erase everything and unlock.
+- [ ] Home -> Plans: add a plan, pause it, delete it; confirm active plans appear in Emergency Mode and paused ones do not.
+- [ ] Update over an existing install (v1.3 data) and confirm journal, letters, check-ins and PIN lock still work.
+- [ ] Bengali: read the plan sentence ("যদি ..., তাহলে আমি ...") and the Home card for wording and line breaks.
+- [ ] Urge Surfing: tap a rating to start, rate again after ~2 minutes (highlight + short vibration), tap "Finish now", rate, and confirm the summary and chart look right.
+- [ ] Let one session run the full 10 minutes (screen on) and confirm it ends by itself with the final check.
+- [ ] History: confirm the evidence card shows "Not enough records yet" on a new install and a comparison after enough records.
+- [ ] Emergency Mode: confirm the "Ride the wave" card appears and opens the session.
+- [ ] Update over an existing install (v1.4 data) and confirm everything earlier still works.

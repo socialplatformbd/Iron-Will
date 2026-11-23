@@ -4,12 +4,14 @@ import {
   BookOpen,
   Bot,
   Home,
+  ListChecks,
   Mail,
   Settings,
   Siren,
   Sprout,
   Target,
   Timer,
+  Waves,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -35,7 +37,9 @@ export const SECONDARY_NAV: NavItem[] = [
   { to: '/coach', label: 'AI Coach', icon: Bot },
   { to: '/history', label: 'History', icon: BarChart3 },
   { to: '/letters', label: 'Letters', icon: Mail },
+  { to: '/plans', label: 'If-Then Plans', icon: ListChecks },
+  { to: '/surf', label: 'Urge Surfing', icon: Waves },
 ];
 
 /** Routes that render without navigation chrome for a distraction-free experience. */
-export const IMMERSIVE_ROUTES = ['/emergency', '/focus'];
+export const IMMERSIVE_ROUTES = ['/emergency', '/focus', '/surf'];

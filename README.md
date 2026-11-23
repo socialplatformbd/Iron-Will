@@ -62,6 +62,10 @@ immersive pages, input styling bug, journal date bug, strict backup validation f
 
 **Phase 7 (done, see `PHASE_7_REPORT.md`):** optional PIN lock (Settings -> Privacy lock).
 
+**Phase 8 (done, see `PHASE_8_REPORT.md`):** If-Then plans.
+
+**Phase 9 (done, see `PHASE_9_REPORT.md`):** Urge Surfing and the "your urges are weakening" evidence.
+
 **Not built yet:** scheduled reminders / push notifications (a fully offline web app cannot wake itself reliably),
 a dedicated trigger-library screen.
 
