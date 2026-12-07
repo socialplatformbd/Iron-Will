@@ -87,6 +87,8 @@ const ROW_VALIDATORS: Partial<Record<(typeof EXPORTABLE_TABLES)[number], (r: Row
           durationMs: isNum(r.durationMs) ? r.durationMs : r.endedAt - r.startedAt,
           note: sanitizeText(r.note, 300) || undefined,
           habitName: sanitizeText(r.habitName, 60) || undefined,
+          trigger: sanitizeText(r.trigger, 160) || undefined,
+          change: sanitizeText(r.change, 160) || undefined,
         }
       : null,
   achievements: (r) =>

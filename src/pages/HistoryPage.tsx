@@ -10,6 +10,7 @@ import { MS_DAY } from '@/data/constants';
 import { tr } from '@/i18n';
 import { PERIODS } from '@/utils/periods';
 import { UrgeEvidenceCard } from '@/components/UrgeEvidenceCard';
+import { AttemptHistory } from '@/components/AttemptHistory';
 import { formatMoney } from '@/utils/format';
 
 type Row = GenericRow & { createdAt?: number; startedAt?: number; intensity?: number; trigger?: string; mood?: string; durationSeconds?: number; completed?: boolean };
@@ -135,6 +136,8 @@ export default function HistoryPage() {
     <div className="space-y-5">
       <PageHeader title={tr("History & Insights")} subtitle={tr("A private summary calculated from records stored on this device.")} />
       {failed && <Card className="text-sm text-danger">{tr("Could not read your records from this device. Please reload the app.")}</Card>}
+
+      <AttemptHistory />
 
       <UrgeEvidenceCard />
 

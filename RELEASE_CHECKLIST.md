@@ -38,3 +38,6 @@
 - [ ] History: confirm the evidence card shows "Not enough records yet" on a new install and a comparison after enough records.
 - [ ] Emergency Mode: confirm the "Ride the wave" card appears and opens the session.
 - [ ] Update over an existing install (v1.4 data) and confirm everything earlier still works.
+- [ ] History -> Attempt history: dates, times and lengths look right for old attempts; "Show more" works.
+- [ ] Reset once, filling in "What set it off?" and "What will you do differently?"; reset again leaving them empty. Both must appear correctly in the list.
+- [ ] Update over an existing install (v1.5 data) and confirm earlier attempts still show.

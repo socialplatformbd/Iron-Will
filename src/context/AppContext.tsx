@@ -46,7 +46,7 @@ interface AppState {
 interface AppActions {
   startTimerAt: (ts: number) => Promise<void>;
   editStart: (ts: number) => Promise<void>;
-  resetWithRecovery: (note?: string) => Promise<void>;
+  resetWithRecovery: (note?: string, extra?: { trigger?: string; change?: string }) => Promise<void>;
   closeRecovery: () => void;
   saveProfile: (p: Profile) => Promise<void>;
   setTheme: (t: ThemeMode) => void;
@@ -188,9 +188,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const t = await editStartTime(ts);
           patch({ startedAt: t.startedAt });
         }),
-      resetWithRecovery: (note) =>
+      resetWithRecovery: (note, extra) =>
         guard(async () => {
-          const { timer } = await resetTimer({ note, habitName: stateRef.current.profile.habitName });
+          const { timer } = await resetTimer({ note, trigger: extra?.trigger, change: extra?.change, habitName: stateRef.current.profile.habitName });
           const attempts = await listAttempts();
           patch({ startedAt: timer.startedAt, attempts, recoveryOpen: true });
         }),

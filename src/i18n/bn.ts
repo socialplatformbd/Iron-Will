@@ -724,5 +724,22 @@ export const BN: Record<string, string> = {
  "You stayed with it": "আপনি টিকে ছিলেন",
  "Your urge went from {a} to {b} in {m}. You rode it out without acting.": "{m}-এ আপনার ইচ্ছা {a} থেকে {b} হয়েছে। আপনি কিছু না করেই তা পার করেছেন।",
  "Your urges are getting weaker": "আপনার ইচ্ছা দুর্বল হচ্ছে",
- "Your urges are steady": "আপনার ইচ্ছা মোটামুটি স্থির"
+ "Your urges are steady": "আপনার ইচ্ছা মোটামুটি স্থির",
+ "Average (finished)": "গড় (শেষ হওয়াগুলো)",
+ "Each bar is one attempt, oldest on the left. The lighter bar is the one running now.": "প্রতিটি বার একটি চেষ্টা, সবচেয়ে পুরনোটি বামে। হালকা বারটি এখন চলছে।",
+ "Every attempt with its start date, end date and length. Nothing is lost when you reset.": "প্রতিটি চেষ্টার শুরুর তারিখ, শেষের তারিখ ও সময়কাল। রিসেট করলেও কিছু হারায় না।",
+ "Length of each attempt in days": "প্রতিটি চেষ্টার দিনের সংখ্যা",
+ "Longest attempt": "সবচেয়ে লম্বা চেষ্টা",
+ "Next time:": "পরেরবার:",
+ "No attempts yet. Start your timer and your first attempt will appear here.": "এখনো কোনো চেষ্টা নেই। টাইমার চালু করলে আপনার প্রথম চেষ্টা এখানে দেখা যাবে।",
+ "Resets": "রিসেট",
+ "Running": "চলছে",
+ "Set off by:": "যা থেকে শুরু:",
+ "Show more": "আরও দেখুন",
+ "Total time": "মোট সময়",
+ "What set it off? (optional, private)": "কী থেকে এটা ঘটল? (ঐচ্ছিক, ব্যক্তিগত)",
+ "What will you do differently next time? (optional)": "পরেরবার আলাদা কী করবেন? (ঐচ্ছিক)",
+ "e.g. keep my phone out of the bedroom": "যেমন: ফোন শোয়ার ঘরের বাইরে রাখব",
+ "e.g. stress, boredom, being alone at night": "যেমন: চাপ, একঘেয়েমি, রাতে একা থাকা",
+ "now": "এখন"
 };

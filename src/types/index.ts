@@ -13,6 +13,10 @@ export interface Attempt {
   /** Optional private note about what happened / what was learned. */
   note?: string;
   habitName?: string;
+  /** Optional: what set off the reset. */
+  trigger?: string;
+  /** Optional: what to do differently next time. */
+  change?: string;
 }
 
 export interface AchievementRecord {

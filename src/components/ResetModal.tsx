@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { HeartHandshake, RotateCcw, Sprout } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
-import { Field, TextArea } from '@/components/ui/Field';
+import { Field, TextArea, TextInput } from '@/components/ui/Field';
 import { useApp } from '@/context/AppContext';
 
 import { tr } from '@/i18n';
@@ -10,16 +10,22 @@ import { tr } from '@/i18n';
 export function ResetModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { resetWithRecovery } = useApp();
   const [note, setNote] = useState('');
+  const [trigger, setTrigger] = useState('');
+  const [change, setChange] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (open) setNote('');
+    if (open) {
+      setNote('');
+      setTrigger('');
+      setChange('');
+    }
   }, [open]);
 
   const confirm = async () => {
     setBusy(true);
     try {
-      await resetWithRecovery(note);
+      await resetWithRecovery(note, { trigger, change });
       onClose();
     } catch {
       /* toast shown */
@@ -44,7 +50,13 @@ export function ResetModal({ open, onClose }: { open: boolean; onClose: () => vo
           <Sprout className="h-4 w-4 shrink-0 text-success" /> {tr("Your Habit Tree keeps its growth")}
         </li>
       </ul>
-      <div className="mt-4">
+      <div className="mt-4 space-y-4">
+        <Field label={tr('What set it off? (optional, private)')}>
+          <TextInput value={trigger} onChange={(e) => setTrigger(e.target.value)} maxLength={160} placeholder={tr('e.g. stress, boredom, being alone at night')} />
+        </Field>
+        <Field label={tr('What will you do differently next time? (optional)')}>
+          <TextInput value={change} onChange={(e) => setChange(e.target.value)} maxLength={160} placeholder={tr('e.g. keep my phone out of the bedroom')} />
+        </Field>
         <Field label={tr("What did you learn? (optional, private)")}>
           <TextArea value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder={tr("A trigger, a feeling, something to try next time...")} />
         </Field>

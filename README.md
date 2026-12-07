@@ -66,6 +66,10 @@ immersive pages, input styling bug, journal date bug, strict backup validation f
 
 **Phase 9 (done, see `PHASE_9_REPORT.md`):** Urge Surfing and the "your urges are weakening" evidence.
 
+**Phase 10 (done, see `PHASE_10_REPORT.md`):** attempt history with start/end dates and length (step A of the multi-habit plan).
+
+**Next (planned):** several habits at once (cigarettes, alcohol, pornography, masturbation, custom), per-habit plans, optional discreet names.
+
 **Not built yet:** scheduled reminders / push notifications (a fully offline web app cannot wake itself reliably),
 a dedicated trigger-library screen.
 

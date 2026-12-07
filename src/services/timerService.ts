@@ -27,7 +27,7 @@ export async function editStartTime(startedAt: number): Promise<TimerState> {
  * - achievements, journal entries and longest streak are never touched
  * - a fresh attempt starts at `restartAt`
  */
-export async function resetTimer(options: { note?: string; habitName?: string; restartAt?: number } = {}): Promise<{
+export async function resetTimer(options: { note?: string; habitName?: string; trigger?: string; change?: string; restartAt?: number } = {}): Promise<{
   attempt: Attempt | null;
   timer: TimerState;
 }> {
@@ -44,6 +44,8 @@ export async function resetTimer(options: { note?: string; habitName?: string; r
           durationMs: Math.max(0, now - current.startedAt),
           note: sanitizeText(options.note, 300) || undefined,
           habitName: sanitizeText(options.habitName, 60) || undefined,
+          trigger: sanitizeText(options.trigger, 160) || undefined,
+          change: sanitizeText(options.change, 160) || undefined,
         };
         attempt.id = await db.attempts.add(attempt);
       }
