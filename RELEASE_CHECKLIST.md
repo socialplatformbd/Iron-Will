@@ -42,3 +42,6 @@
 - [ ] Reset once, filling in "What set it off?" and "What will you do differently?"; reset again leaving them empty. Both must appear correctly in the list.
 - [ ] Update over an existing install (v1.5 data) and confirm earlier attempts still show.
 - [ ] Settings -> Text size: switch Small / Normal / Large and confirm every screen resizes; close and reopen the app and confirm the choice is kept.
+- [ ] Settings -> Display check: numbers shown; "Copy details" works.
+- [ ] Look at Home, Progress, Emergency, Urge Surfing and Settings on the smallest phone you have (about 320-360 px wide) in English and Bengali: nothing cut off, no sideways scrolling, bottom tabs readable.
+- [ ] Rotate the phone to landscape and back; layout recovers.

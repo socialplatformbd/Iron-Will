@@ -13,6 +13,7 @@ import { cn } from '@/utils/cn';
 
 import { tr } from '@/i18n';
 import { PinLockSettings } from '@/components/PinLockSettings';
+import { DisplayCheck } from '@/components/DisplayCheck';
 export default function SettingsPage() {
   const { prefs, setTheme, setAccent, setTextScale, setLang, openWelcome } = useApp();
   const { canInstall, installed, install } = useInstallPrompt();
@@ -57,7 +58,7 @@ export default function SettingsPage() {
       <section>
         <SectionTitle title={tr('Text size')} />
         <Card>
-          <p className="mb-3 text-xs text-muted">{tr('Makes all text and buttons smaller or larger.')}</p>
+          <p className="mb-3 text-xs text-muted">{tr('The app already adapts to your screen width. Use this to make everything a little smaller or larger.')}</p>
           <div className="grid grid-cols-3 gap-2 rounded-2xl bg-surface2 p-1" role="radiogroup" aria-label={tr('Text size')}>
             {(['small', 'normal', 'large'] as const).map((s) => (
               <button
@@ -72,6 +73,11 @@ export default function SettingsPage() {
             ))}
           </div>
         </Card>
+      </section>
+
+      <section>
+        <SectionTitle title={tr('Display check')} />
+        <DisplayCheck />
       </section>
 
       <section>

@@ -746,5 +746,21 @@ export const BN: Record<string, string> = {
  "Makes all text and buttons smaller or larger.": "সব লেখা ও বাটন ছোট বা বড় করে।",
  "Small": "ছোট",
  "Normal": "স্বাভাবিক",
- "Large": "বড়"
+ "Large": "বড়",
+ "Base text size": "মূল লেখার আকার",
+ "Copied": "কপি হয়েছে",
+ "Copy details": "তথ্য কপি করুন",
+ "Display check": "স্ক্রিন পরীক্ষা",
+ "How the app sees your screen": "অ্যাপ আপনার স্ক্রিন কেমন দেখছে",
+ "If something looks cut off or too big, copy these numbers and send them with a screenshot so it can be fixed for your phone.": "কিছু কেটে গেলে বা বেশি বড় দেখালে এই সংখ্যাগুলো কপি করে স্ক্রিনশটসহ পাঠান, যাতে আপনার ফোনের জন্য ঠিক করা যায়।",
+ "Installed app": "ইনস্টল করা অ্যাপ",
+ "Landscape": "আড়াআড়ি",
+ "No": "না",
+ "Orientation": "অভিমুখ",
+ "Pixel ratio": "পিক্সেল অনুপাত",
+ "Portrait": "লম্বালম্বি",
+ "Safe areas (top / bottom)": "নিরাপদ এলাকা (উপরে / নিচে)",
+ "Screen (CSS px)": "স্ক্রিন (CSS px)",
+ "The app already adapts to your screen width. Use this to make everything a little smaller or larger.": "অ্যাপ আপনার স্ক্রিনের প্রস্থ অনুযায়ী নিজেই মানিয়ে নেয়। সবকিছু আরও একটু ছোট বা বড় করতে এটি ব্যবহার করুন।",
+ "Yes": "হ্যাঁ"
 };

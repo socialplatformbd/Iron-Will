@@ -17,7 +17,7 @@ export function ProgressRing({ value, size = 240, stroke = 14, children, classNa
   const c = 2 * Math.PI * r;
   const v = Math.min(1, Math.max(0, value));
   return (
-    <div className={className} style={{ width: size, height: size, position: 'relative', maxWidth: '100%' }}>
+    <div className={className} style={{ width: size, aspectRatio: '1 / 1', position: 'relative', maxWidth: '100%' }}>
       <svg viewBox={`0 0 ${size} ${size}`} width="100%" height="100%" className="-rotate-90">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">

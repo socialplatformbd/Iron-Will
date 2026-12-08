@@ -66,13 +66,13 @@ function BottomNav() {
         {PRIMARY_NAV.map((n) => {
           const Icon = n.icon;
           return (
-            <li key={n.to}>
+            <li key={n.to} className="min-w-0">
               <NavLink
                 to={n.to}
                 end={n.end}
                 className={({ isActive }) =>
                   cn(
-                    'relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-[11px] font-medium transition',
+                    'relative flex min-h-[60px] flex-col items-center justify-center gap-1 px-0.5 text-center text-[11px] font-medium leading-tight transition',
                     isActive ? 'text-accent' : 'text-muted'
                   )
                 }
