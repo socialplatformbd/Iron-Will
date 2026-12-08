@@ -2,7 +2,7 @@
  * - Only caches static application files (app shell + icons).
  * - Never touches personal data: that lives in IndexedDB on the user's device.
  */
-const VERSION = 'v9';
+const VERSION = 'v11';
 const CACHE = `iron-will-${VERSION}`;
 const SHELL = [
   './',

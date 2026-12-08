@@ -14,7 +14,7 @@ import { cn } from '@/utils/cn';
 import { tr } from '@/i18n';
 import { PinLockSettings } from '@/components/PinLockSettings';
 export default function SettingsPage() {
-  const { prefs, setTheme, setAccent, setLang, openWelcome } = useApp();
+  const { prefs, setTheme, setAccent, setTextScale, setLang, openWelcome } = useApp();
   const { canInstall, installed, install } = useInstallPrompt();
   const toast = useToast();
 
@@ -52,6 +52,26 @@ export default function SettingsPage() {
       <section>
         <SectionTitle title={tr("Privacy lock")} />
         <PinLockSettings />
+      </section>
+
+      <section>
+        <SectionTitle title={tr('Text size')} />
+        <Card>
+          <p className="mb-3 text-xs text-muted">{tr('Makes all text and buttons smaller or larger.')}</p>
+          <div className="grid grid-cols-3 gap-2 rounded-2xl bg-surface2 p-1" role="radiogroup" aria-label={tr('Text size')}>
+            {(['small', 'normal', 'large'] as const).map((s) => (
+              <button
+                key={s}
+                role="radio"
+                aria-checked={prefs.textScale === s}
+                onClick={() => setTextScale(s)}
+                className={cn('min-h-11 rounded-xl text-sm font-semibold transition', prefs.textScale === s ? 'bg-surface text-ink shadow' : 'text-muted')}
+              >
+                {s === 'small' ? tr('Small') : s === 'normal' ? tr('Normal') : tr('Large')}
+              </button>
+            ))}
+          </div>
+        </Card>
       </section>
 
       <section>

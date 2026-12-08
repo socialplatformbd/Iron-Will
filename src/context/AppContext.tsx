@@ -23,6 +23,7 @@ import type {
   LocalPrefs,
   Milestone,
   Profile,
+  TextScale,
   ThemeMode,
 } from '@/types';
 
@@ -51,6 +52,7 @@ interface AppActions {
   saveProfile: (p: Profile) => Promise<void>;
   setTheme: (t: ThemeMode) => void;
   setAccent: (a: AccentId) => void;
+  setTextScale: (s: TextScale) => void;
   setLang: (l: LangId) => void;
   openWelcome: () => void;
   closeWelcome: () => void;
@@ -131,8 +133,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   /* ---- theme ---- */
   useEffect(() => {
-    applyTheme(state.prefs.theme, state.prefs.accent, state.prefs.lang);
-  }, [state.prefs.theme, state.prefs.accent, state.prefs.lang]);
+    applyTheme(state.prefs.theme, state.prefs.accent, state.prefs.lang, state.prefs.textScale);
+  }, [state.prefs.theme, state.prefs.accent, state.prefs.lang, state.prefs.textScale]);
 
   /* ---- achievements: check regularly against the real clock ---- */
   const checkAchievements = useCallback(async () => {
@@ -202,6 +204,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }),
       setTheme: (theme) => updatePrefs({ theme }),
       setAccent: (accent) => updatePrefs({ accent }),
+      setTextScale: (textScale) => updatePrefs({ textScale }),
       setLang: (lang) => {
         setLanguage(lang);
         updatePrefs({ lang });
@@ -235,7 +238,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }),
       resetPreferences: () => {
         clearPrefs();
-        const keep: LocalPrefs = { ...DEFAULT_PREFS, lang: stateRef.current.prefs.lang, welcomeSeen: true, communityDismissedAt: stateRef.current.prefs.communityDismissedAt };
+        const keep: LocalPrefs = { ...DEFAULT_PREFS, lang: stateRef.current.prefs.lang, textScale: stateRef.current.prefs.textScale, welcomeSeen: true, communityDismissedAt: stateRef.current.prefs.communityDismissedAt };
         savePrefs(keep);
         patch({ prefs: keep });
       },

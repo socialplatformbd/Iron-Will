@@ -445,7 +445,7 @@ export const BN: Record<string, string> = {
  "Growth stages": "বৃদ্ধির ধাপ",
  "{p}% grown": "{p}% বড় হয়েছে",
  "Next: {name} at {n} days": "পরবর্তী: {name}, {n} দিনে",
- "{p}% to {title}": "{title}-এর পথে {p}%",
+ "{p}% to {title}": "{title}: {p}% সম্পন্ন",
  "Seed": "বীজ",
  "Every great tree begins as a single seed.": "প্রতিটি মহীরুহ শুরু হয় একটিমাত্র বীজ থেকে।",
  "Sprout": "অঙ্কুর",
@@ -741,5 +741,10 @@ export const BN: Record<string, string> = {
  "What will you do differently next time? (optional)": "পরেরবার আলাদা কী করবেন? (ঐচ্ছিক)",
  "e.g. keep my phone out of the bedroom": "যেমন: ফোন শোয়ার ঘরের বাইরে রাখব",
  "e.g. stress, boredom, being alone at night": "যেমন: চাপ, একঘেয়েমি, রাতে একা থাকা",
- "now": "এখন"
+ "now": "এখন",
+ "Text size": "লেখার আকার",
+ "Makes all text and buttons smaller or larger.": "সব লেখা ও বাটন ছোট বা বড় করে।",
+ "Small": "ছোট",
+ "Normal": "স্বাভাবিক",
+ "Large": "বড়"
 };

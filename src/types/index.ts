@@ -78,12 +78,14 @@ export interface BackupSnapshot {
 
 export type ThemeMode = 'dark' | 'light';
 export type LangId = 'en' | 'bn';
+export type TextScale = 'small' | 'normal' | 'large';
 export type AccentId = 'forge' | 'emerald' | 'sky' | 'violet' | 'rose';
 
 export interface LocalPrefs {
   theme: ThemeMode;
   accent: AccentId;
   lang: LangId;
+  textScale: TextScale;
   welcomeSeen: boolean;
   communityDismissedAt: number | null;
   lastQuoteSeen?: string;

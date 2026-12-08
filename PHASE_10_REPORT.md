@@ -24,3 +24,10 @@ Open History -> Attempt history with existing data; reset once with and once wit
 
 ## Next steps (planned)
 B: several habits at once with a safe data migration. C: per-habit journal, surfing, plans and optional discreet names. D: per-habit starting plan, with a clear medical caution for alcohol.
+
+## v1.6.1 (display fix)
+- Bengali mode: the whole interface scaled down to 93.75% and line spacing reduced (1.65 -> 1.55), because Bengali glyphs look larger than Latin ones at the same size. English mode is unchanged.
+- Bengali wording of the milestone progress chip improved ("<name>: 0% সম্পন্ন").
+
+## v1.6.2 - Text size setting
+The 93.75% Bengali reduction in v1.6.1 was not enough on some phones, so the size is now yours to choose: **Settings -> Text size** (Small / Normal / Large = 90% / 100% / 110%). It scales all text and buttons, is stored with the other display preferences, applied before the first paint, and included in the preferences of a JSON backup. Default is Normal, so nothing changes until you choose. The Bengali reduction stays underneath it.

@@ -28,7 +28,7 @@ export async function buildBackup(): Promise<BackupFile> {
     appVersion: APP_VERSION,
     exportedAt: new Date().toISOString(),
     data,
-    prefs: { theme: prefs.theme, accent: prefs.accent, lang: prefs.lang },
+    prefs: { theme: prefs.theme, accent: prefs.accent, lang: prefs.lang, textScale: prefs.textScale },
   };
 }
 

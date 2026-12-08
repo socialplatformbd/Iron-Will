@@ -21,6 +21,8 @@
         if (p.accent) document.documentElement.setAttribute('data-accent', p.accent);
         if (p.lang === 'bn' || p.lang === 'en') document.documentElement.setAttribute('lang', p.lang);
         else if ((navigator.language || '').toLowerCase().indexOf('bn') === 0) document.documentElement.setAttribute('lang', 'bn');
+        var sc = p.textScale === 'small' ? 0.9 : p.textScale === 'large' ? 1.1 : 1;
+        document.documentElement.style.setProperty('--text-scale', String(sc));
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', t === 'light' ? '#f6f5f2' : '#0a0a0f');
       } catch (e) {}

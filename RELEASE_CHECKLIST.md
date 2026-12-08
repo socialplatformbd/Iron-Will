@@ -41,3 +41,4 @@
 - [ ] History -> Attempt history: dates, times and lengths look right for old attempts; "Show more" works.
 - [ ] Reset once, filling in "What set it off?" and "What will you do differently?"; reset again leaving them empty. Both must appear correctly in the list.
 - [ ] Update over an existing install (v1.5 data) and confirm earlier attempts still show.
+- [ ] Settings -> Text size: switch Small / Normal / Large and confirm every screen resizes; close and reopen the app and confirm the choice is kept.
